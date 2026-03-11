@@ -1,0 +1,742 @@
+/* BookTrain CSS - Railway Theme */
+:root {
+    --primary: #f97316;
+    --primary-dark: #ea580c;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --warning: #fbbf24;
+    --dark: #1f2937;
+    --gray: #6b7280;
+    --light-gray: #f3f4f6;
+    --white: #fff;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, .05);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, .08);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, .12);
+    --shadow-xl: 0 20px 50px rgba(0, 0, 0, .15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.book-train-page {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fff7ed 0%, #fff 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.book-train-header {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.book-train-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .3s;
+    background: transparent;
+}
+
+.back-link:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.back-link svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.5;
+}
+
+.book-train-header h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--dark);
+    flex: 1;
+    text-align: center;
+}
+
+.secure-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border-radius: 20px;
+    font-size: .9rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.secure-badge svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+}
+
+.progress-section {
+    background: #fff;
+    padding: 30px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.progress-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.step-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid #e5e7eb;
+    background: #fff;
+    color: var(--gray);
+    font-weight: 800;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .4s;
+}
+
+.progress-step.active .step-circle,
+.progress-step.completed .step-circle {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+
+.progress-step span {
+    font-size: .85rem;
+    color: var(--gray);
+    font-weight: 600;
+}
+
+.progress-step.active span {
+    color: var(--primary);
+}
+
+.progress-line {
+    width: 80px;
+    height: 3px;
+    background: #e5e7eb;
+    margin-bottom: 20px;
+}
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 40px;
+    padding: 40px 0 60px;
+}
+
+.form-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid #fed7aa;
+}
+
+.form-card h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.form-desc {
+    font-size: .95rem;
+    color: var(--gray);
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.passenger-form {
+    background: #fff7ed;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #fed7aa;
+}
+
+.passenger-form h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full-width {
+    grid-column: 1/-1;
+}
+
+.form-group label {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all .3s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, .1);
+}
+
+/* --- Payment Module Upgrades --- */
+.payment-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    margin-top: 24px;
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.payment-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.method-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+}
+
+.method-btn.active {
+    border-color: var(--primary);
+    background: #fff7ed;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.1);
+}
+
+.method-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.m-icon {
+    font-size: 1.5rem;
+}
+
+.m-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--dark);
+}
+
+.m-text span {
+    font-size: 0.75rem;
+    color: var(--gray);
+}
+
+.method-radio {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+    position: relative;
+}
+
+.method-btn.active .method-radio {
+    border-color: var(--primary);
+}
+
+.method-btn.active .method-radio::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.payment-details-view {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.method-view h3 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* UPI View */
+.vpa-field {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.vpa-field input {
+    flex: 1;
+}
+
+.verify-vpa {
+    padding: 0 20px;
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.upi-partners {
+    margin-top: 24px;
+    display: flex;
+    gap: 16px;
+    opacity: 0.5;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Card View */
+.card-input-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Net Banking View */
+.popular-banks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.bank-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+}
+
+.bank-card:hover {
+    border-color: var(--primary);
+    background: #fff7ed;
+}
+
+.bank-logo-placeholder {
+    width: 40px;
+    height: 40px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.bank-select {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Wallet View */
+.wallet-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wallet-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.wallet-row input {
+    width: 18px;
+    height: 18px;
+}
+
+.safety-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 24px 0;
+    padding: 12px;
+    background: #f0fdf4;
+    color: #166534;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.safety-badge svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Dummy Gateway */
+.dummy-box {
+    background: #fdf2f8;
+    border: 2px dashed #db2777;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.dummy-features {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.dummy-features li {
+    padding: 6px 0;
+    color: #9d174d;
+    font-weight: 600;
+}
+
+.dummy-alert {
+    background: #db2777;
+    color: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    margin-top: 2px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.checkbox-label a {
+    color: var(--primary);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.btn-prev,
+.btn-next,
+.btn-submit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .3s;
+}
+
+.btn-prev {
+    background: #fff;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-prev:hover {
+    background: #fff7ed;
+}
+
+.btn-next,
+.btn-submit {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    box-shadow: var(--shadow-md);
+    margin-left: auto;
+}
+
+.btn-next:hover,
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-prev svg,
+.btn-next svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.5;
+}
+
+.booking-summary {
+    position: relative;
+}
+
+.summary-card {
+    position: sticky;
+    top: 100px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: var(--shadow-xl);
+    border: 2px solid #fed7aa;
+    overflow: hidden;
+}
+
+.summary-card h3 {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 20px 24px;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.summary-train {
+    display: flex;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.train-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fff7ed, #fed7aa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.summary-train strong {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 4px;
+}
+
+.summary-train span {
+    display: block;
+    font-size: .85rem;
+    color: var(--gray);
+}
+
+.summary-details {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.detail-row {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+}
+
+.detail-row:not(:last-child) {
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.detail-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.detail-row strong {
+    display: block;
+    font-size: .9rem;
+    color: var(--dark);
+    margin-bottom: 2px;
+}
+
+.detail-row span {
+    display: block;
+    font-size: .85rem;
+    color: var(--gray);
+}
+
+.summary-price {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: .95rem;
+    color: var(--gray);
+}
+
+.price-row.total {
+    border-top: 2px solid var(--primary);
+    padding-top: 16px;
+    margin-top: 12px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.summary-benefits {
+    padding: 20px 24px;
+}
+
+.benefit {
+    padding: 8px 0;
+    font-size: .9rem;
+    color: var(--success);
+    font-weight: 600;
+}
+
+@media (max-width:1024px) {
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        position: relative;
+        top: 0;
+    }
+}
+
+@media (max-width:768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .book-train-header .container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .book-train-header h1 {
+        text-align: left;
+    }
+
+    .progress-steps {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .progress-line {
+        display: none;
+    }
+}
+
+@media (max-width:480px) {
+    .form-card {
+        padding: 24px 20px;
+    }
+
+    .summary-card h3 {
+        font-size: 1.1rem;
+    }
+}
