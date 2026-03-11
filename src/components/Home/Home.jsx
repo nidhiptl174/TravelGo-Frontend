@@ -12,7 +12,7 @@ const Home = () => {
         muted
         playsInline
       >
-        <source src="../public/video/v3.mp4" type="video/mp4" />
+        <source src="../../../public/video/v3.mp4" type="video/mp4" />
       </video>
 
       <div className="hero-overlay">
